@@ -14,9 +14,28 @@
       --primary-dark: #244536;
       --primary-light: #dfe9df;
       --accent: #bd6b50;
+      --accent-light: #faece7;
       --border: rgba(52, 92, 74, 0.16);
       --display: Georgia, "Times New Roman", serif;
       --font: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --shadow-sm: 0 2px 8px rgba(36, 51, 44, 0.05);
+      --shadow-md: 0 14px 40px rgba(43, 66, 54, 0.07);
+    }
+
+    body.dark-mode {
+      color-scheme: dark;
+      --bg: #18221d;
+      --card-bg: rgba(29, 41, 35, 0.92);
+      --text: #e7efe9;
+      --text-muted: #9fb2a6;
+      --primary: #7cb898;
+      --primary-dark: #5fa07e;
+      --primary-light: #23342b;
+      --accent: #e18c72;
+      --accent-light: #3a2520;
+      --border: rgba(124, 184, 152, 0.22);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 16px 42px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -28,17 +47,18 @@
     body {
       font-family: var(--font);
       background:
-        radial-gradient(circle at 5% 2%, rgba(189, 107, 80, .13), transparent 24rem),
+        radial-gradient(circle at 5% 2%, rgba(189, 107, 80, .12), transparent 24rem),
         radial-gradient(circle at 95% 18%, rgba(78, 122, 99, .14), transparent 26rem),
         var(--bg);
       color: var(--text);
       line-height: 1.6;
       padding: 24px;
       min-height: 100vh;
+      transition: background-color .3s ease, color .3s ease;
     }
 
     main {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding-bottom: 40px;
     }
@@ -47,9 +67,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 48px;
+      margin-bottom: 36px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 16px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .logo-area {
@@ -57,19 +79,28 @@
       align-items: center;
       gap: 10px;
       font-family: var(--display);
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 600;
       color: var(--primary);
+      text-decoration: none;
     }
 
     .logo-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       display: grid;
       place-items: center;
       border: 1px solid var(--primary);
       border-radius: 50% 50% 44% 56%;
       font-size: 1rem;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .tagline {
@@ -77,56 +108,93 @@
       color: var(--text-muted);
     }
 
+    .icon-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
     /* Hero Section */
     .hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(130deg, rgba(255,254,250,.96), rgba(238,243,235,.88));
+      background: linear-gradient(130deg, var(--card-bg), rgba(238, 243, 235, .82));
       border: 1px solid var(--border);
-      border-radius: 30px 30px 90px 30px;
-      padding: clamp(28px, 6vw, 72px);
+      border-radius: 30px 30px 80px 30px;
+      padding: clamp(28px, 5vw, 56px);
       margin-bottom: 24px;
-      box-shadow: 0 24px 70px rgba(43, 66, 54, .09);
+      box-shadow: var(--shadow-md);
+    }
+
+    body.dark-mode .hero {
+      background: linear-gradient(130deg, rgba(30, 43, 36, 0.95), rgba(23, 34, 28, 0.9));
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
 
     .hero h1 {
-      max-width: 680px;
+      max-width: 700px;
       font-family: var(--display);
-      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-size: clamp(2.3rem, 5vw, 4.2rem);
       font-weight: 400;
-      line-height: .98;
-      letter-spacing: -.04em;
+      line-height: 1.05;
+      letter-spacing: -.03em;
       color: var(--primary);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .hero p {
       color: var(--text-muted);
-      max-width: 560px;
-      margin-bottom: 28px;
-      font-size: 1.06rem;
+      max-width: 580px;
+      margin-bottom: 24px;
+      font-size: 1.05rem;
     }
 
     /* Calculator Card */
     .calculator-card {
-      max-width: 760px;
-      background: rgba(223, 233, 223, .72);
-      border: 1px solid #D1DDD2;
-      border-radius: 18px;
+      max-width: 780px;
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 20px;
       padding: 22px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .calculator-card h3 {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: var(--primary);
       margin-bottom: 4px;
+      font-family: var(--display);
     }
 
     .calc-subtitle {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .input-group-row {
@@ -138,7 +206,7 @@
     @media (max-width: 600px) {
       .input-group-row {
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
       }
     }
 
@@ -146,87 +214,185 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .input-field label {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--primary);
     }
 
-    .input-field input {
-      padding: 10px;
+    .input-field input, .input-field select {
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       font-family: inherit;
       font-size: 0.95rem;
-      background: rgba(255,255,255,.9);
+      background: var(--card-bg);
       color: var(--text);
       outline: none;
       transition: border-color .2s, box-shadow .2s;
     }
 
-    .input-field input:focus-visible {
+    .input-field input:focus-visible, .input-field select:focus-visible {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(52,92,74,.12);
+      box-shadow: 0 0 0 3px rgba(52, 92, 74, .18);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .secondary-btn {
       background: transparent;
       border: 1px solid var(--primary);
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       cursor: pointer;
       color: var(--primary);
       font-weight: 500;
+      transition: all .2s ease;
+      font-family: inherit;
     }
 
     .secondary-btn:hover {
-      background: rgba(91, 112, 101, 0.1);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s ease;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
     }
 
     /* Stats Overview */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 16px;
       margin-bottom: 24px;
     }
 
     .stat-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .stat-card span {
       display: block;
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .stat-card strong {
       font-family: var(--display);
-      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    /* Pregnancy Journey Progress Bar */
+    .progress-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 26px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-title {
+      font-family: var(--display);
+      font-size: 1.2rem;
       color: var(--primary);
     }
 
-    /* Sections */
+    .progress-metrics {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--primary-light);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      border-radius: 999px;
+      transition: width .6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-trimesters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .progress-trimesters span.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Layout Sections */
     .grid-container {
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
     }
 
-    @media(min-width: 768px) {
+    @media(min-width: 840px) {
       .grid-container {
-        grid-template-columns: 1.35fr .8fr;
+        grid-template-columns: 1.35fr .85fr;
       }
     }
 
@@ -234,9 +400,9 @@
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 24px;
+      padding: 26px;
       margin-bottom: 24px;
-      box-shadow: 0 14px 40px rgba(43, 66, 54, .06);
+      box-shadow: var(--shadow-md);
     }
 
     .card h2 {
@@ -247,9 +413,257 @@
     }
 
     .card-subtitle {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Milestone / Fetal Development Card */
+    .milestone-container {
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 14px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .milestone-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .milestone-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 2px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .milestone-content h4 {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .milestone-size-text {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .milestone-detail {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .milestone-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 10px;
+    }
+
+    /* Kick Counter Card */
+    .kick-counter-box {
+      background: var(--accent-light);
+      border: 1px solid rgba(189, 107, 80, 0.28);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .kick-count-display {
+      font-family: var(--display);
+      font-size: 3.6rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+      margin: 12px 0 6px;
+    }
+
+    .kick-timer-text {
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .kick-btn-large {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(189, 107, 80, 0.35);
+      transition: all .15s ease;
+      font-family: inherit;
+    }
+
+    .kick-btn-large:hover {
+      background: #aa5a40;
+      transform: scale(1.03);
+    }
+
+    .kick-btn-large:active {
+      transform: scale(0.97);
+    }
+
+    .kick-status-msg {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: var(--text);
+      background: var(--card-bg);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* Care Circle Emergency Contacts */
+    .contact-card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .contact-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--accent);
+    }
+
+    .contact-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .contact-input {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: var(--card-bg);
+      color: var(--text);
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .call-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s ease;
+    }
+
+    .call-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .call-btn.urgent {
+      background: var(--accent);
+    }
+
+    .call-btn.urgent:hover {
+      background: #a34e35;
+    }
+
+    /* Hospital Bag Checklist */
+    .bag-category-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .bag-tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .bag-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .bag-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .bag-add-input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--card-bg);
+      color: var(--text);
     }
 
     /* Checklist */
@@ -263,90 +677,457 @@
     .check-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      padding: 10px 12px;
-      border-radius: 10px;
-      transition: background .2s, opacity .2s;
+      gap: 12px;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid transparent;
+      transition: all .2s;
+      cursor: pointer;
     }
 
-    .check-item:hover { background: var(--primary-light); }
-    .check-item:has(input:checked) { opacity: .62; text-decoration: line-through; }
-    .check-item { cursor: pointer; }
+    body.dark-mode .check-item {
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .check-item:hover {
+      background: var(--primary-light);
+      border-color: var(--border);
+    }
+
+    .check-item:has(input:checked) {
+      opacity: .65;
+      text-decoration: line-through;
+    }
 
     .check-item input[type="checkbox"] {
       width: 18px;
       height: 18px;
       accent-color: var(--primary);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Warning box */
     .warning-card {
       background: #f8e6df;
-      border: 1px solid #F2D3CC;
+      border: 1px solid #f2d3cc;
       border-radius: 24px 24px 60px 24px;
       padding: 24px;
       margin-bottom: 24px;
     }
 
+    body.dark-mode .warning-card {
+      background: #2b1f1c;
+      border-color: #55342c;
+    }
+
     .warning-card h2 {
-      color: #A84C32;
+      color: #a84c32;
       margin-bottom: 8px;
+      font-family: var(--display);
+    }
+
+    body.dark-mode .warning-card h2 {
+      color: #e58d74;
     }
 
     .warning-card ul {
       margin-left: 20px;
       margin-top: 8px;
       margin-bottom: 12px;
-      font-size: 0.9rem;
-      color: #59291D;
+      font-size: 0.92rem;
+      color: #59291d;
+    }
+
+    body.dark-mode .warning-card ul {
+      color: #f1ccc3;
     }
 
     .warning-card li {
+      margin-bottom: 6px;
+    }
+
+    .warning-urgent {
+      font-size: 0.88rem;
+      color: #59291d;
+    }
+
+    body.dark-mode .warning-urgent {
+      color: #ffb8a5;
+    }
+
+    .result-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .result-label { font-size: .8rem; color: var(--text-muted); }
+    .result-value { font-family: var(--display); font-size: 1.8rem; color: var(--primary); }
+    .result-note { font-size: .88rem; margin-top: 4px; font-weight: 600; }
+    .button-row { margin-top: 14px; }
+
+    /* Contraction Timer & 5-1-1 Rule */
+    .contraction-box {
+      text-align: center;
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .contraction-timer-display {
+      font-family: var(--display);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 8px 0;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contraction-timer-display.active-contraction {
+      color: var(--accent);
+      animation: pulse-contraction 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-contraction {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .contraction-interval-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .intensity-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .intensity-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .15s ease;
+    }
+
+    .intensity-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .rule-511-alert {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .rule-511-alert.urgent {
+      background: #fbeee9;
+      border-color: #f2cbbe;
+      color: #9c3c22;
+      font-weight: 600;
+    }
+
+    body.dark-mode .rule-511-alert.urgent {
+      background: #311e19;
+      border-color: #5d352b;
+      color: #f3a48e;
+    }
+
+    .contractions-table-wrap {
+      margin-top: 16px;
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .contractions-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    .contractions-table th {
+      padding: 8px 10px;
+      background: var(--primary-light);
+      color: var(--text-muted);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contractions-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .del-btn:hover {
+      color: var(--accent);
+    }
+
+    /* BP / MAP History Log */
+    .bp-history-wrap {
+      margin-top: 16px;
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .bp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    .bp-table th {
+      padding: 8px 10px;
+      background: var(--primary-light);
+      color: var(--text-muted);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bp-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bp-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .bp-badge.normal { background: #d7ecdd; color: #1f5f2c; }
+    .bp-badge.elevated { background: #fdf2d0; color: #7f6424; }
+    .bp-badge.alert { background: #fadad1; color: #9c3c22; }
+
+    body.dark-mode .bp-badge.normal { background: #193822; color: #78c48e; }
+    body.dark-mode .bp-badge.elevated { background: #3b3115; color: #e5bd68; }
+    body.dark-mode .bp-badge.alert { background: #3c201a; color: #e9947e; }
+
+    /* Safety Checker */
+    .safety-search-box {
+      margin-top: 12px;
+      position: relative;
+    }
+
+    .safety-search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--card-bg);
+      color: var(--text);
+    }
+
+    .safety-filter-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .safety-filter-btn {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all .15s ease;
+    }
+
+    .safety-filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .safety-results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .safety-card-item {
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      transition: background .15s ease;
+    }
+
+    .safety-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 4px;
+    }
+
+    .safety-item-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .safety-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .safety-badge.safe { background: #d7ecdd; color: #1f5f2c; }
+    .safety-badge.caution { background: #fdf2d0; color: #7f6424; }
+    .safety-badge.avoid { background: #fadad1; color: #9c3c22; }
+
+    body.dark-mode .safety-badge.safe { background: #193822; color: #78c48e; }
+    body.dark-mode .safety-badge.caution { background: #3b3115; color: #e5bd68; }
+    body.dark-mode .safety-badge.avoid { background: #3c201a; color: #e9947e; }
+
+    .safety-item-body {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Birth Plan & Preferences */
+    .birth-plan-section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--accent);
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .birth-plan-notes {
+      width: 100%;
+      min-height: 70px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: var(--card-bg);
+      color: var(--text);
+      margin-top: 10px;
+      resize: vertical;
     }
 
     footer {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
-      padding-top: 20px;
-      margin-top: 20px;
+      padding-top: 24px;
+      margin-top: 28px;
+      line-height: 1.7;
     }
 
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 18px;
-      color: var(--accent);
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
+    /* Print Stylesheet */
+    @media print {
+      body.dark-mode {
+        color-scheme: light;
+        --card-bg: #fff;
+        --text: #24332c;
+        --text-muted: #647168;
+        --primary: #345c4a;
+        --primary-dark: #244536;
+        --primary-light: #dfe9df;
+        --accent: #bd6b50;
+        --accent-light: #faece7;
+        --border: rgba(52, 92, 74, 0.16);
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0;
+      }
+      .hero, header .header-actions, .secondary-btn, .primary-btn, .button-row,
+      .kick-counter-box button, .bag-add-row, .milestone-nav, .bag-category-tabs,
+      .contraction-box button, .intensity-pills, .safety-search-box, .safety-filter-row,
+      .del-btn, .contact-actions, .bag-add-row, #save-bp-btn, #clear-map-btn {
+        display: none !important;
+      }
+      .card, .warning-card, .progress-card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        page-break-inside: avoid;
+        margin-bottom: 16px !important;
+      }
+      .grid-container {
+        display: block !important;
+      }
+      .safety-results-list, .contractions-table-wrap, .bp-history-wrap {
+        max-height: none !important;
+        overflow: visible !important;
+      }
     }
-
-    .result-box { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--bg); }
-    .result-label { font-size: .8rem; color: var(--text-muted); }
-    .result-value { font-family: var(--display); font-size: 1.7rem; color: var(--primary); }
-    .result-note { font-size: .84rem; margin-top: 4px; font-weight: 600; }
-    .button-row { margin-top: 12px; }
-    .warning-copy { font-size: .9rem; color: #59291d; }
-    .warning-urgent { font-size: .85rem; color: #59291d; }
 
     @media (max-width: 600px) {
       body { padding: 14px; }
       header { align-items: flex-start; margin-bottom: 24px; }
-      .tagline { max-width: 145px; text-align: right; }
-      .hero { border-radius: 24px 24px 54px 24px; }
+      .hero { border-radius: 24px 24px 50px 24px; padding: 22px; }
       .stats-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .hero, .stats-grid, .grid-container { animation: settle .65s both; }
-      .stats-grid { animation-delay: .08s; }
-      .grid-container { animation-delay: .16s; }
-      @keyframes settle { from { opacity: 0; transform: translateY(14px); } }
     }
   </style>
 </head>
@@ -354,10 +1135,27 @@
 
 <main>
   <header>
-    <div class="logo-area">
-      <span class="logo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"><path d="M12 21v-9m0 5c-4 0-6-2-6-5 4 0 6 2 6 5Zm0-4c0-4 2-6 6-6 0 4-2 6-6 6Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Bloom Clinic
+    <a href="./" class="logo-area" aria-label="Bloom Clinic Home">
+      <span class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor">
+          <path d="M12 21v-9m0 5c-4 0-6-2-6-5 4 0 6 2 6 5Zm0-4c0-4 2-6 6-6 0 4-2 6-6 6Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      bloom clinic
+    </a>
+    <div class="header-actions">
+      <span class="tagline">A calm space for your antenatal journey</span>
+      <button id="theme-toggle" class="icon-btn" title="Toggle calming dark/light theme" aria-label="Toggle theme">
+        <span id="theme-icon">🌙</span> Night mode
+      </button>
+      <button id="print-btn" class="icon-btn" title="Print clinical summary" aria-label="Print summary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <path d="M6 14h12v8H6z"/>
+        </svg>
+        Print
+      </button>
     </div>
-    <div class="tagline">A calm space for your antenatal journey</div>
   </header>
 
   <!-- Hero Section with Calculator -->
@@ -365,7 +1163,7 @@
     <div>
       <span class="eyebrow">Your pregnancy companion</span>
       <h1>Care for you. Growing together.</h1>
-      <p>Keep your key dates, antenatal contacts and questions in one gentle, private place.</p>
+      <p>Keep your key dates, developmental milestones, antenatal contacts, and kick checks in one gentle, private place.</p>
     </div>
 
     <div class="calculator-card">
@@ -384,7 +1182,9 @@
         </div>
       </div>
       
-      <button id="clear-dates" class="secondary-btn">Reset Dates</button>
+      <div class="btn-group">
+        <button id="clear-dates" class="secondary-btn">Reset Dates</button>
+      </div>
     </div>
   </section>
 
@@ -404,40 +1204,177 @@
     </div>
   </section>
 
+  <!-- Pregnancy Journey Progress Bar -->
+  <section class="progress-card" id="progress-card">
+    <div class="progress-header">
+      <div class="progress-title">Pregnancy Journey Progress</div>
+      <div class="progress-metrics" id="progress-metrics">Set your dates to visualize your journey</div>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-el">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-trimesters">
+      <span id="tri-1-label">1st Trimester (1–13w)</span>
+      <span id="tri-2-label">2nd Trimester (14–27w)</span>
+      <span id="tri-3-label">3rd Trimester (28–40w+)</span>
+    </div>
+  </section>
+
   <div class="grid-container">
     <div>
-      <!-- Mean Arterial Pressure (MAP) Calculator Card (Moved to Your Journey space) -->
-      <section class="card">
-        <h2>Mean Arterial Pressure (MAP)</h2>
-        <p class="card-subtitle">Assess blood pressure and pregnancy hemodynamic risk</p>
+      <!-- Week-by-Week Milestone Section -->
+      <section class="card" id="milestones-section">
+        <h2>Fetal Development & Weekly Insight</h2>
+        <p class="card-subtitle">Discover how your baby is growing and what to expect this week</p>
+        
+        <div class="milestone-container" id="milestone-container">
+          <div class="milestone-badge" id="milestone-emoji" aria-hidden="true">🌱</div>
+          <div class="milestone-content">
+            <div class="milestone-size-text" id="milestone-size">Enter date to view baby size</div>
+            <h4 id="milestone-title">Week 1–40 Development</h4>
+            <p class="milestone-detail" id="milestone-desc">Once you select your LMP or EDD, Bloom displays weekly fetal growth benchmarks, sensory milestones, and gentle self-care guidance.</p>
+          </div>
+        </div>
+
+        <div class="milestone-nav">
+          <button id="prev-week-btn" class="secondary-btn" aria-label="Previous week">← Previous Week</button>
+          <span id="current-view-week" style="font-size:0.88rem; font-weight:600; color:var(--primary);">Week 1</span>
+          <button id="next-week-btn" class="secondary-btn" aria-label="Next week">Next Week →</button>
+        </div>
+      </section>
+
+      <!-- Fetal Kick Counter Card (Cardiff Count-to-10 Protocol) -->
+      <section class="card" id="kick-counter-section">
+        <h2>Fetal Movement Tracker</h2>
+        <p class="card-subtitle">Cardiff "Count to 10" method — Recommended for third trimester (28+ weeks)</p>
+        
+        <div class="kick-counter-box">
+          <div style="font-size:0.85rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700;">Current Session Kicks</div>
+          <div class="kick-count-display" id="kick-count" aria-live="polite">0</div>
+          <div class="kick-timer-text" id="kick-timer">Session duration: 00:00</div>
+          
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button id="record-kick-btn" class="kick-btn-large">
+              👣 Record Movement
+            </button>
+            <button id="reset-kick-btn" class="secondary-btn" style="align-self:center;">Reset Count</button>
+          </div>
+
+          <div class="kick-status-msg" id="kick-status-msg">
+            Tap "Record Movement" each time you feel a kick, flutter, or roll. Aim for 10 movements within 2 hours.
+          </div>
+        </div>
+      </section>
+
+      <!-- Labor Contraction Timer & 5-1-1 Rule Analyzer -->
+      <section class="card" id="contraction-section">
+        <h2>Contraction Timer & 5-1-1 Rule</h2>
+        <p class="card-subtitle">Track contraction duration and intervals with automatic labor guidance</p>
+
+        <div class="contraction-box">
+          <div style="font-size:0.85rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700;">Contraction Duration</div>
+          <div class="contraction-timer-display" id="contraction-timer" aria-live="polite">00:00</div>
+          <div class="contraction-interval-text" id="contraction-interval">Interval since last: —</div>
+
+          <div class="intensity-pills">
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Intensity:</span>
+            <button type="button" class="intensity-btn" data-intensity="Mild">Mild</button>
+            <button type="button" class="intensity-btn active" data-intensity="Moderate">Moderate</button>
+            <button type="button" class="intensity-btn" data-intensity="Strong">Strong</button>
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button id="toggle-contraction-btn" class="kick-btn-large">
+              ⏱️ Start Contraction
+            </button>
+            <button id="clear-contractions-btn" class="secondary-btn" style="align-self:center;">Clear Log</button>
+          </div>
+
+          <div class="rule-511-alert" id="rule-511-box">
+            💡 <b>The 5-1-1 Rule:</b> When contractions occur <b>5 minutes apart</b>, lasting <b>1 minute</b>, for at least <b>1 hour</b>, contact your delivery hospital or midwife to prepare for active labor admission.
+          </div>
+
+          <div class="contractions-table-wrap" id="contractions-table-wrap" style="display:none;">
+            <table class="contractions-table" id="contractions-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Duration</th>
+                  <th>Interval</th>
+                  <th>Intensity</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="contractions-tbody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blood Pressure & MAP Longitudinal Tracker Card -->
+      <section class="card" id="bp-section">
+        <h2>Blood Pressure & MAP Tracker</h2>
+        <p class="card-subtitle">Assess hemodynamic health, log readings, and monitor preeclampsia thresholds</p>
         
         <div class="input-group-row">
           <div class="input-field">
             <label for="sys-input">Systolic BP (mmHg)</label>
-            <input type="number" id="sys-input" placeholder="e.g. 120" min="50" max="250" />
+            <input type="number" id="sys-input" placeholder="e.g. 118" min="50" max="250" />
           </div>
           
           <div class="input-field">
             <label for="dia-input">Diastolic BP (mmHg)</label>
-            <input type="number" id="dia-input" placeholder="e.g. 80" min="30" max="150" />
+            <input type="number" id="dia-input" placeholder="e.g. 76" min="30" max="150" />
+          </div>
+        </div>
+
+        <div class="input-group-row" style="margin-top:10px;">
+          <div class="input-field">
+            <label for="pulse-input">Heart Rate / Pulse (optional)</label>
+            <input type="number" id="pulse-input" placeholder="e.g. 76 bpm" min="40" max="200" />
+          </div>
+          <div class="input-field">
+            <label for="bp-notes-input">Context / Notes (optional)</label>
+            <input type="text" id="bp-notes-input" placeholder="e.g. Resting morning check" />
           </div>
         </div>
 
         <div id="map-result-box" class="result-box" role="status" aria-live="polite" hidden>
-          <div class="result-label">Calculated MAP</div>
-          <div class="result-value" id="map-value">—</div>
+          <div class="result-label">Calculated MAP & Status</div>
+          <div style="display:flex; align-items:baseline; gap:10px; margin:4px 0;">
+            <div class="result-value" id="map-value">—</div>
+            <span class="bp-badge normal" id="bp-status-badge">Normal</span>
+          </div>
           <div class="result-note" id="map-interpretation">—</div>
         </div>
         
-        <div class="button-row">
-          <button id="clear-map-btn" class="secondary-btn">Reset BP</button>
+        <div class="button-row" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="save-bp-btn" class="primary-btn" style="background:var(--primary); color:#fff; border:none; padding:9px 18px; border-radius:12px; font-weight:600; cursor:pointer; font-family:inherit;">Log this Reading</button>
+          <button id="clear-map-btn" class="secondary-btn">Reset Inputs</button>
+        </div>
+
+        <div class="bp-history-wrap" id="bp-history-wrap" style="display:none;">
+          <table class="bp-table" id="bp-table">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>BP</th>
+                <th>MAP</th>
+                <th>Pulse</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="bp-tbody"></tbody>
+          </table>
         </div>
       </section>
 
       <!-- Care Contacts Checklist -->
       <section class="card">
         <h2>Care contacts checklist</h2>
-        <p class="card-subtitle">Recommended antenatal visits checklist</p>
+        <p class="card-subtitle">Recommended antenatal visits schedule (WHO & NICE standards)</p>
         <div class="checklist-items" id="checklist-container">
           <label class="check-item"><input type="checkbox"> Contact 1: Initial assessment & dating scan (8–12 wks)</label>
           <label class="check-item"><input type="checkbox"> Contact 2: Routine screening & labs (16–20 wks)</label>
@@ -452,50 +1389,203 @@
     </div>
 
     <div>
-      <!-- Warning Signs -->
+      <!-- My Care Circle Emergency Contacts -->
+      <section class="card" id="care-circle-card">
+        <h2>My Care Circle</h2>
+        <p class="card-subtitle">Immediate contact numbers for your maternity care team</p>
+        
+        <div class="contact-card-grid">
+          <!-- Midwife / OB-GYN -->
+          <div class="contact-row">
+            <div class="contact-info">
+              <div class="contact-role">Midwife / OB-GYN</div>
+              <input type="text" id="contact-doc-name" class="contact-input" placeholder="Doctor or Midwife Name" />
+              <input type="tel" id="contact-doc-tel" class="contact-input" placeholder="Phone number" />
+            </div>
+            <div class="contact-actions">
+              <a href="#" id="call-doc-btn" class="call-btn" style="display:none;">Call</a>
+            </div>
+          </div>
+
+          <!-- Labor & Delivery Ward (24/7) -->
+          <div class="contact-row">
+            <div class="contact-info">
+              <div class="contact-role">Hospital Triage / Delivery Ward</div>
+              <input type="text" id="contact-hosp-name" class="contact-input" placeholder="Hospital / Maternity Unit Name" />
+              <input type="tel" id="contact-hosp-tel" class="contact-input" placeholder="Urgent triage phone line" />
+            </div>
+            <div class="contact-actions">
+              <a href="#" id="call-hosp-btn" class="call-btn urgent" style="display:none;">Urgent Call</a>
+            </div>
+          </div>
+
+          <!-- Partner / Doula -->
+          <div class="contact-row">
+            <div class="contact-info">
+              <div class="contact-role">Partner / Doula / Support</div>
+              <input type="text" id="contact-partner-name" class="contact-input" placeholder="Support Person Name" />
+              <input type="tel" id="contact-partner-tel" class="contact-input" placeholder="Phone number" />
+            </div>
+            <div class="contact-actions">
+              <a href="#" id="call-partner-btn" class="call-btn" style="display:none;">Call</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Birth Preferences & Plan Builder -->
+      <section class="card" id="birth-plan-card">
+        <h2>Birth Preferences & Plan</h2>
+        <p class="card-subtitle">Clarify your birth wishes to share with your hospital or midwife team</p>
+
+        <div class="birth-plan-section-title">Labor Environment</div>
+        <div class="checklist-items" id="plan-env-items">
+          <label class="check-item"><input type="checkbox" data-plan="env-dim"> Dim lighting and peaceful, quiet room</label>
+          <label class="check-item"><input type="checkbox" data-plan="env-move"> Freedom to walk and change positions spontaneously</label>
+          <label class="check-item"><input type="checkbox" data-plan="env-ball"> Access to birthing ball / peanut ball</label>
+          <label class="check-item"><input type="checkbox" data-plan="env-water"> Warm shower or birthing tub hydrotherapy</label>
+        </div>
+
+        <div class="birth-plan-section-title">Pain Relief & Comfort</div>
+        <div class="checklist-items" id="plan-pain-items">
+          <label class="check-item"><input type="checkbox" data-plan="pain-breath"> Breathing, hypnobirthing & counterpressure</label>
+          <label class="check-item"><input type="checkbox" data-plan="pain-tens"> TENS machine pain relief</label>
+          <label class="check-item"><input type="checkbox" data-plan="pain-gas"> Nitrous oxide (gas and air / Entonox)</label>
+          <label class="check-item"><input type="checkbox" data-plan="pain-epidural"> Epidural available upon request</label>
+        </div>
+
+        <div class="birth-plan-section-title">Delivery & Newborn Care</div>
+        <div class="checklist-items" id="plan-delivery-items">
+          <label class="check-item"><input type="checkbox" data-plan="del-upright"> Upright or hands-and-knees pushing positions</label>
+          <label class="check-item"><input type="checkbox" data-plan="del-cord"> Delayed umbilical cord clamping (1–3 minutes)</label>
+          <label class="check-item"><input type="checkbox" data-plan="post-skin"> Immediate, uninterrupted skin-to-skin (Golden Hour)</label>
+          <label class="check-item"><input type="checkbox" data-plan="post-bath"> Delay baby's first bath for at least 24 hours</label>
+          <label class="check-item"><input type="checkbox" data-plan="post-nurse"> Immediate breastfeeding support upon delivery</label>
+        </div>
+
+        <div class="birth-plan-section-title">Special Requests & Notes</div>
+        <textarea id="birth-plan-notes" class="birth-plan-notes" placeholder="e.g. Partner cuts umbilical cord, quiet room upon delivery, gentle cesarean preferences..."></textarea>
+      </section>
+
+      <!-- Hospital Bag Packing Checklist -->
+      <section class="card" id="hospital-bag-card">
+        <h2>Hospital Bag Checklist</h2>
+        <p class="card-subtitle">Essential items ready for birth and postpartum</p>
+
+        <div class="bag-category-tabs">
+          <button class="bag-tab active" data-category="labor">Labor & Birth</button>
+          <button class="bag-tab" data-category="postpartum">Postpartum</button>
+          <button class="bag-tab" data-category="baby">For Baby</button>
+        </div>
+
+        <div class="checklist-items" id="bag-checklist-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="bag-add-row">
+          <input type="text" id="custom-bag-input" class="bag-add-input" placeholder="Add custom item..." />
+          <button id="add-bag-item-btn" class="secondary-btn">Add</button>
+        </div>
+      </section>
+
+      <!-- Food & Medication Safety Quick-Search -->
+      <section class="card" id="safety-card">
+        <h2>Pregnancy Safety Checker</h2>
+        <p class="card-subtitle">Fast, evidence-based guidance on foods, drinks, and medications</p>
+
+        <div class="safety-search-box">
+          <input type="text" id="safety-search-input" class="safety-search-input" placeholder="Search food, drink, or medication (e.g. Paracetamol, Sushi, Caffeine)..." aria-label="Search safety items" />
+        </div>
+
+        <div class="safety-filter-row">
+          <button class="safety-filter-btn active" data-filter="all">All (<span id="safety-count-all">0</span>)</button>
+          <button class="safety-filter-btn" data-filter="food">Foods</button>
+          <button class="safety-filter-btn" data-filter="med">Medications</button>
+          <button class="safety-filter-btn" data-filter="safe">Safe Only</button>
+          <button class="safety-filter-btn" data-filter="avoid">Avoid Only</button>
+        </div>
+
+        <div class="safety-results-list" id="safety-results-list" role="list">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- Warning Signs Box -->
       <section class="warning-card">
         <h2>When to get help</h2>
-        <p class="warning-copy">Contact your maternity care team or seek urgent medical care if you have warning signs such as:</p>
+        <p class="warning-copy">Contact your maternity care team or seek urgent medical care if you experience any of these warning signs:</p>
         <ul>
-          <li>Vaginal bleeding or severe abdominal pain</li>
-          <li>Severe headache, blurred vision, or sudden swelling</li>
+          <li>Vaginal bleeding or sudden fluid leaking</li>
+          <li>Severe headache, blurred vision, or sudden facial swelling</li>
+          <li>Noticeable reduction or change in baby's regular movement pattern</li>
+          <li>Sharp abdominal pain or persistent cramping</li>
           <li>High fever, difficulty breathing, or feeling seriously unwell</li>
-          <li>Your baby’s movements slow or change once you usually feel them</li>
         </ul>
-        <p class="warning-urgent"><b>If symptoms feel severe or life-threatening, seek emergency care now.</b> Do not wait.</p>
+        <p class="warning-urgent"><b>If symptoms feel severe or life-threatening, seek emergency care immediately.</b> Do not delay.</p>
       </section>
     </div>
   </div>
 
   <footer>
-    <p>Bloom Clinic is an educational planning tool, not a medical device or substitute for professional care. Your clinician’s guidance takes priority. Saved locally on this device.</p>
+    <p>Bloom Clinic is an educational planning tool, not a medical device or substitute for professional medical care. Always follow your obstetrician or midwife’s personalized guidance. All data is saved privately on your device.</p>
   </footer>
 </main>
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    // -------------------------------------------------------------
+    // 1. Theme Management (Night / Calming Mode)
+    // -------------------------------------------------------------
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const savedTheme = localStorage.getItem('bloom_theme');
+    
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.body.classList.add('dark-mode');
+      themeIcon.textContent = '☀️';
+      themeToggleBtn.childNodes[2].nodeValue = ' Day mode';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeToggleBtn.childNodes[2].nodeValue = isDark ? ' Day mode' : ' Night mode';
+      localStorage.setItem('bloom_theme', isDark ? 'dark' : 'light');
+    });
+
+    // Print summary button
+    document.getElementById('print-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // -------------------------------------------------------------
+    // 2. Pregnancy Date & Progress Calculator
+    // -------------------------------------------------------------
     const lmpInput = document.getElementById('lmp-input');
     const eddInput = document.getElementById('edd-input');
     const clearBtn = document.getElementById('clear-dates');
+    const progressFill = document.getElementById('progress-fill');
+    const progressMetrics = document.getElementById('progress-metrics');
+    const progressBarEl = document.getElementById('progress-bar-el');
+    const tri1Label = document.getElementById('tri-1-label');
+    const tri2Label = document.getElementById('tri-2-label');
+    const tri3Label = document.getElementById('tri-3-label');
 
-    // Load saved dates from localStorage if available
     const savedLmp = localStorage.getItem('bloom_lmp');
     const savedEdd = localStorage.getItem('bloom_edd');
 
     if (savedLmp) lmpInput.value = savedLmp;
     if (savedEdd) eddInput.value = savedEdd;
-    
-    if (savedLmp || savedEdd) {
-      updateCalculations();
-    }
 
-    // Event Listeners for Date Inputs
     lmpInput.addEventListener('change', () => {
       if (lmpInput.value) {
         const lmpDate = parseDate(lmpInput.value);
         lmpDate.setDate(lmpDate.getDate() + 280);
         eddInput.value = formatDate(lmpDate);
         saveAndCalculate();
+      } else {
+        clearDates();
       }
     });
 
@@ -505,16 +1595,20 @@
         eddDate.setDate(eddDate.getDate() - 280);
         lmpInput.value = formatDate(eddDate);
         saveAndCalculate();
+      } else {
+        clearDates();
       }
     });
 
-    clearBtn.addEventListener('click', () => {
+    clearBtn.addEventListener('click', clearDates);
+
+    function clearDates() {
       lmpInput.value = '';
       eddInput.value = '';
       localStorage.removeItem('bloom_lmp');
       localStorage.removeItem('bloom_edd');
       resetDisplay();
-    });
+    }
 
     function saveAndCalculate() {
       localStorage.setItem('bloom_lmp', lmpInput.value);
@@ -534,6 +1628,8 @@
       return `${year}-${month}-${day}`;
     }
 
+    let calculatedWeek = 1;
+
     function updateCalculations() {
       if (!lmpInput.value) return;
       const lmpDate = parseDate(lmpInput.value);
@@ -541,53 +1637,262 @@
       today.setHours(0, 0, 0, 0);
 
       const diffTime = today - lmpDate;
-      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24)); // round: DST days are 23h or 25h;
 
-      if (diffDays < 0) {
-        document.querySelector('[data-stat="gestational-age"]').textContent = `0w 0d`;
-        document.querySelector('[data-stat="days-to-due"]').textContent = '—';
-        document.querySelector('[data-stat="trimester"]').textContent = `Date is in future`;
+      if (diffDays < 0 || diffDays > 44 * 7) {
+        resetDisplay();
+        document.querySelector('[data-stat="trimester"]').textContent = 'Check dates';
+        progressMetrics.textContent = diffDays < 0
+          ? 'LMP date is in the future.'
+          : 'These dates are more than 44 weeks ago. Please check them.';
         return;
       }
 
       const weeks = Math.floor(diffDays / 7);
       const days = diffDays % 7;
+      calculatedWeek = Math.max(1, Math.min(42, weeks || 1));
 
       let trimester = 'First trimester';
+      tri1Label.classList.add('active');
+      tri2Label.classList.remove('active');
+      tri3Label.classList.remove('active');
+
       if (weeks >= 14 && weeks < 28) {
         trimester = 'Second trimester';
+        tri1Label.classList.remove('active');
+        tri2Label.classList.add('active');
+        tri3Label.classList.remove('active');
       } else if (weeks >= 28) {
         trimester = 'Third trimester';
+        tri1Label.classList.remove('active');
+        tri2Label.classList.remove('active');
+        tri3Label.classList.add('active');
       }
 
       const eddDate = parseDate(eddInput.value);
       const daysToDueTime = eddDate - today;
-      const daysToDue = Math.ceil(daysToDueTime / (1000 * 60 * 60 * 24));
+      const daysToDue = Math.round(daysToDueTime / (1000 * 60 * 60 * 24));
 
       document.querySelector('[data-stat="gestational-age"]').textContent = `${weeks}w ${days}d`;
       document.querySelector('[data-stat="days-to-due"]').textContent = daysToDue >= 0 ? `${daysToDue} days` : `Due date passed`;
       document.querySelector('[data-stat="trimester"]').textContent = trimester;
+
+      // Progress bar (based on 280 days = 40 weeks)
+      const percent = Math.min(100, Math.max(0, Math.round((diffDays / 280) * 100)));
+      progressFill.style.width = `${percent}%`;
+      progressBarEl.setAttribute('aria-valuenow', percent);
+      progressMetrics.textContent = `${percent}% completed • Week ${weeks} of 40 (${280 - diffDays > 0 ? 280 - diffDays : 0} days remaining)`;
+
+      viewWeek = calculatedWeek;
+      renderMilestone(viewWeek);
     }
 
     function resetDisplay() {
       document.querySelector('[data-stat="gestational-age"]').textContent = '—';
       document.querySelector('[data-stat="days-to-due"]').textContent = '—';
       document.querySelector('[data-stat="trimester"]').textContent = 'Add a date';
+      progressFill.style.width = '0%';
+      progressBarEl.setAttribute('aria-valuenow', 0);
+      progressMetrics.textContent = 'Set your dates to visualize your journey';
+      tri1Label.classList.remove('active');
+      tri2Label.classList.remove('active');
+      tri3Label.classList.remove('active');
+      viewWeek = 8;
+      renderMilestone(viewWeek);
     }
 
-    // Mean Arterial Pressure (MAP) Live Calculator Logic
+    // -------------------------------------------------------------
+    // 3. Fetal Development Milestones (Weeks 4 to 40)
+    // -------------------------------------------------------------
+    const milestones = {
+      4: { emoji: '🌱', size: 'Poppy Seed (~1mm)', title: 'Blastocyst Implantation', desc: 'The fertilized egg implants into the uterine lining. The amniotic sac and placenta begin to form.' },
+      6: { emoji: '🫐', size: 'Sweet Pea (~5mm)', title: 'Neural Tube & Heart Tube', desc: 'The neural tube is closing. Tiny limb buds begin emerging and early rhythmic heart tissue develops.' },
+      8: { emoji: '🍇', size: 'Raspberry (~1.6cm)', title: 'Little Fingers & Toes', desc: 'Webbed fingers and toes develop. Baby’s facial features like the tip of the nose and eyelids take shape.' },
+      10: { emoji: '🍓', size: 'Strawberry (~3.1cm)', title: 'Fetal Stage Begins', desc: 'All vital organs have formed and are functioning. Tiny nails begin to grow on fingernails and toenails.' },
+      12: { emoji: '🍋', size: 'Lime (~5.4cm)', title: 'Reflexes & Kidneys', desc: 'Baby can curl toes, open fingers, and practice reflex movements. Kidneys begin producing urine.' },
+      14: { emoji: '🍑', size: 'Peach (~8.7cm)', title: 'Second Trimester Begins', desc: 'Fine downy hair called lanugo covers the skin. Baby can grimace, squint, and suck their thumb.' },
+      16: { emoji: '🥑', size: 'Avocado (~11.6cm)', title: 'Expressive Eyes & Hearing', desc: 'Eyes can move slowly behind eyelids. Baby starts hearing muted voices and the soothing whoosh of your heartbeat.' },
+      18: { emoji: '🥒', size: 'Bell Pepper (~14.2cm)', title: 'Quickening Movements', desc: 'You may begin feeling light flutters or bubbles (quickening). The nervous system is myelinating.' },
+      20: { emoji: '🍌', size: 'Banana (~25cm crown-to-heel)', title: 'Halfway Milestone & Anatomy Scan', desc: 'Baby is protected by vernix caseosa. Detailed anatomy ultrasound checks organs, limbs, and placenta.' },
+      22: { emoji: '🥥', size: 'Papaya (~28cm)', title: 'Sense of Touch', desc: 'Baby’s senses develop daily; they can reach out, grasp the umbilical cord, and experience light touch.' },
+      24: { emoji: '🌽', size: 'Ear of Corn (~30cm)', title: 'Viability Benchmark & Taste Buds', desc: 'Lungs begin forming surfactant branches. Taste buds are active and baby samples aromatic amniotic fluid.' },
+      26: { emoji: '🥬', size: 'Head of Lettuce (~35cm)', title: 'Eyes Open & Responding to Sound', desc: 'Eyelashes have grown and eyelids flutter open. Baby may jump or startle at loud sudden noises.' },
+      28: { emoji: '🍆', size: 'Eggplant (~37.5cm)', title: 'Third Trimester & REM Sleep', desc: 'Welcome to trimester 3! Baby practices regular breathing motions and experiences dreaming during REM sleep.' },
+      30: { emoji: '🍈', size: 'Cabbage (~40cm)', title: 'Brain Waves & Bone Density', desc: 'Brain surface creates folds and grooves. Red blood cells are now predominantly made in bone marrow.' },
+      32: { emoji: '🍍', size: 'Pineapple (~42cm)', title: 'Practicing Breathing & Kicks', desc: 'Baby sleeps and wakes in predictable rhythms. Practice breathing exercises move amniotic fluid in lungs.' },
+      34: { emoji: '🍈', size: 'Cantaloupe (~45cm)', title: 'Immune System Transfer', desc: 'Antibodies transfer from mother to baby through the placenta. Central nervous system is maturing rapidly.' },
+      36: { emoji: '🥬', size: 'Romaine Lettuce (~47cm)', title: 'Plump & Turning Head Down', desc: 'Fat reserves smooth out skin wrinkles. Most babies settle into a head-down (cephalic) presentation.' },
+      38: { emoji: '🎃', size: 'Winter Squash (~49.5cm)', title: 'Early Term Readiness', desc: 'Organ systems are ready for life outside. Baby’s grasp reflex is remarkably firm and vocal cords are mature.' },
+      40: { emoji: '🍉', size: 'Watermelon (~51cm)', title: 'Full Term & Ready to Meet You', desc: 'Baby is fully developed and ready to make their arrival! Remember due dates are gentle estimates, not deadlines.' }
+    };
+
+    let viewWeek = 8;
+    const milestoneEmojiEl = document.getElementById('milestone-emoji');
+    const milestoneSizeEl = document.getElementById('milestone-size');
+    const milestoneTitleEl = document.getElementById('milestone-title');
+    const milestoneDescEl = document.getElementById('milestone-desc');
+    const currentViewWeekEl = document.getElementById('current-view-week');
+
+    function getClosestMilestoneWeek(targetWeek) {
+      const keys = Object.keys(milestones).map(Number).sort((a,b) => a - b);
+      let closest = keys[0];
+      for (const k of keys) {
+        if (k <= targetWeek) closest = k;
+      }
+      return closest;
+    }
+
+    function renderMilestone(week) {
+      const key = getClosestMilestoneWeek(week);
+      const m = milestones[key];
+      milestoneEmojiEl.textContent = m.emoji;
+      milestoneSizeEl.textContent = `Week ${week} • Baby is size of a ${m.size}`;
+      milestoneTitleEl.textContent = `Week ${week}: ${m.title}`;
+      milestoneDescEl.textContent = m.desc;
+      currentViewWeekEl.textContent = `Week ${week}`;
+    }
+
+    document.getElementById('prev-week-btn').addEventListener('click', () => {
+      if (viewWeek > 4) {
+        viewWeek = viewWeek - 1;
+        renderMilestone(viewWeek);
+      }
+    });
+
+    document.getElementById('next-week-btn').addEventListener('click', () => {
+      if (viewWeek < 40) {
+        viewWeek = viewWeek + 1;
+        renderMilestone(viewWeek);
+      }
+    });
+
+    renderMilestone(viewWeek);
+    // Must run after the milestone state above is initialised.
+    if (savedLmp && savedEdd) updateCalculations();
+
+    // -------------------------------------------------------------
+    // 4. Fetal Kick Counter (Cardiff Count-to-10)
+    // -------------------------------------------------------------
+    let kickCount = 0;
+    let kickTimerInterval = null;
+    let kickSeconds = 0;
+    const kickCountEl = document.getElementById('kick-count');
+    const kickTimerEl = document.getElementById('kick-timer');
+    const kickStatusMsg = document.getElementById('kick-status-msg');
+    const recordKickBtn = document.getElementById('record-kick-btn');
+    const resetKickBtn = document.getElementById('reset-kick-btn');
+
+    let kickStart = null;
+    const KICK_LIMIT_SECS = 2 * 60 * 60;
+    const KICK_LATE_MSG = '⚠️ <b>More than 2 hours for 10 movements.</b> Contact your midwife or maternity unit now. Do not wait until tomorrow.';
+
+    const savedKicks = localStorage.getItem('bloom_kicks');
+    if (savedKicks) {
+      try {
+        const data = JSON.parse(savedKicks);
+        const start = data.start || Date.now() - (data.seconds || 0) * 1000;
+        // An unfinished session from over 12 hours ago was abandoned, so start fresh.
+        if (data.completed || Date.now() - start < 12 * 60 * 60 * 1000) {
+          kickCount = data.count || 0;
+          kickSeconds = data.seconds || 0;
+          kickCountEl.textContent = kickCount;
+          if (!data.completed && kickCount > 0) startKickTimer(start);
+          updateTimerDisplay();
+          renderKickStatus();
+        } else {
+          localStorage.removeItem('bloom_kicks');
+        }
+      } catch (e) {}
+    }
+
+    function startKickTimer(start) {
+      kickStart = start;
+      tickKicks();
+      kickTimerInterval = setInterval(tickKicks, 1000);
+    }
+
+    // Measured from the clock: browsers slow timers down when the screen is off.
+    function tickKicks() {
+      const wasLate = kickSeconds > KICK_LIMIT_SECS;
+      kickSeconds = Math.floor((Date.now() - kickStart) / 1000);
+      updateTimerDisplay();
+      if (!wasLate && kickSeconds > KICK_LIMIT_SECS) renderKickStatus();
+    }
+
+    function renderKickStatus() {
+      const late = kickSeconds > KICK_LIMIT_SECS;
+      if (late) {
+        kickStatusMsg.innerHTML = KICK_LATE_MSG;
+      } else if (kickCount >= 10) {
+        const mins = Math.max(1, Math.round(kickSeconds / 60));
+        kickStatusMsg.innerHTML = `🎉 <b>Goal reached!</b> 10 movements logged in ${mins} minute${mins === 1 ? '' : 's'}. If movements feel reduced or different from usual, contact your maternity unit.`;
+      } else if (kickCount > 0) {
+        kickStatusMsg.textContent = `${kickCount} movement${kickCount === 1 ? '' : 's'} felt. Continue resting on your side until 10 are counted.`;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(kickSeconds / 60)).padStart(2, '0');
+      const secs = String(kickSeconds % 60).padStart(2, '0');
+      kickTimerEl.textContent = `Session duration: ${mins}:${secs}`;
+    }
+
+    recordKickBtn.addEventListener('click', () => {
+      if (kickCount >= 10) return;
+      if (kickCount === 0) startKickTimer(Date.now());
+      else tickKicks();
+
+      kickCount++;
+      kickCountEl.textContent = kickCount;
+      const completed = kickCount === 10;
+      if (completed) {
+        clearInterval(kickTimerInterval);
+        kickTimerInterval = null;
+      }
+      renderKickStatus();
+      localStorage.setItem('bloom_kicks', JSON.stringify({ count: kickCount, seconds: kickSeconds, start: kickStart, completed }));
+    });
+
+    resetKickBtn.addEventListener('click', () => {
+      clearInterval(kickTimerInterval);
+      kickTimerInterval = null;
+      kickCount = 0;
+      kickSeconds = 0;
+      kickCountEl.textContent = '0';
+      kickTimerEl.textContent = 'Session duration: 00:00';
+      kickStatusMsg.textContent = 'Tap "Record Movement" each time you feel a kick, flutter, or roll. Aim for 10 movements within 2 hours.';
+      localStorage.removeItem('bloom_kicks');
+    });
+
+    // -------------------------------------------------------------
+    // 5. Blood Pressure & MAP Tracker with Historical Log
+    // -------------------------------------------------------------
     const sysInput = document.getElementById('sys-input');
     const diaInput = document.getElementById('dia-input');
+    const pulseInput = document.getElementById('pulse-input');
+    const bpNotesInput = document.getElementById('bp-notes-input');
+    const saveBpBtn = document.getElementById('save-bp-btn');
     const clearMapBtn = document.getElementById('clear-map-btn');
     const mapResultBox = document.getElementById('map-result-box');
     const mapValueEl = document.getElementById('map-value');
+    const bpStatusBadge = document.getElementById('bp-status-badge');
     const mapInterpEl = document.getElementById('map-interpretation');
+    const bpHistoryWrap = document.getElementById('bp-history-wrap');
+    const bpTbody = document.getElementById('bp-tbody');
+
+    let bpHistory = [];
+    try {
+      bpHistory = JSON.parse(localStorage.getItem('bloom_bp_history') || '[]');
+    } catch (e) {
+      bpHistory = [];
+    }
 
     const savedSys = localStorage.getItem('bloom_sys');
     const savedDia = localStorage.getItem('bloom_dia');
     if (savedSys) sysInput.value = savedSys;
     if (savedDia) diaInput.value = savedDia;
     if (savedSys && savedDia) calculateMAP();
+    renderBPHistory();
 
     sysInput.addEventListener('input', calculateMAP);
     diaInput.addEventListener('input', calculateMAP);
@@ -595,10 +1900,57 @@
     clearMapBtn.addEventListener('click', () => {
       sysInput.value = '';
       diaInput.value = '';
+      pulseInput.value = '';
+      bpNotesInput.value = '';
       localStorage.removeItem('bloom_sys');
       localStorage.removeItem('bloom_dia');
       mapResultBox.hidden = true;
     });
+
+    function getBPClassification(sys, dia, map) {
+      if (sys >= 140 || dia >= 90) {
+        return {
+          badge: 'Alert (≥140/90)',
+          badgeClass: 'alert',
+          text: '⚠️ Preeclampsia / Hypertension Threshold (Systolic ≥ 140 or Diastolic ≥ 90 mmHg). Prompt clinical assessment is advised.',
+          color: 'var(--accent)'
+        };
+      }
+      if (sys >= 130 || dia >= 80) {
+        return {
+          badge: 'Stage 1 HTN',
+          badgeClass: 'elevated',
+          text: 'Mildly elevated blood pressure. Continue routine monitoring with your care team.',
+          color: 'var(--text)'
+        };
+      }
+      if (sys >= 120 && dia < 80) {
+        return {
+          badge: 'Elevated',
+          badgeClass: 'elevated',
+          text: 'Systolic BP slightly elevated. Stay well hydrated and rest.',
+          color: 'var(--text)'
+        };
+      }
+      if (map < 70) {
+        return {
+          badge: 'Lower MAP',
+          badgeClass: 'normal',
+          text: 'Lower than average MAP (<70 mmHg). Move gently when standing to prevent dizziness.',
+          color: 'var(--primary)'
+        };
+      }
+      return {
+        badge: 'Normal',
+        badgeClass: 'normal',
+        text: 'Normal adult blood pressure and hemodynamic range (MAP 70–89 mmHg).',
+        color: 'var(--primary)'
+      };
+    }
+
+    function isValidBP(sys, dia) {
+      return sys >= 50 && sys <= 250 && dia >= 30 && dia <= 150 && sys > dia;
+    }
 
     function calculateMAP() {
       const sys = parseFloat(sysInput.value);
@@ -609,11 +1961,13 @@
         return;
       }
 
-      if (sys < 50 || sys > 250 || dia < 30 || dia > 150 || sys <= dia) {
+      if (!isValidBP(sys, dia)) {
         mapValueEl.textContent = `Check values`;
-        mapInterpEl.textContent = sys <= dia ? `Systolic must be higher than diastolic.` : `Enter values within the ranges shown.`;
-        mapInterpEl.style.color = "#A84C32";
-        mapResultBox.style.background = "#FDF3F0";
+        bpStatusBadge.textContent = 'Invalid';
+        bpStatusBadge.className = 'bp-badge alert';
+        mapInterpEl.textContent = sys <= dia ? `Systolic must be higher than diastolic.` : `Enter values within standard ranges.`;
+        mapInterpEl.style.color = "var(--accent)";
+        mapResultBox.style.background = "var(--accent-light)";
         mapResultBox.hidden = false;
         return;
       }
@@ -624,36 +1978,253 @@
       localStorage.setItem('bloom_sys', sys);
       localStorage.setItem('bloom_dia', dia);
 
-      let interpretation = "";
-      let colorStyle = "";
-      let bgStyle = "";
-
-      if (roundedMap < 70) {
-        interpretation = "Lower than average range (Monitor for dizziness or hypotension)";
-        colorStyle = "#8A6D3B";
-        bgStyle = "#FCF8E3";
-      } else if (roundedMap >= 70 && roundedMap < 90) {
-        interpretation = "Normal adult Mean Arterial Pressure range";
-        colorStyle = "#3C763D";
-        bgStyle = "#DFF0D8";
-      } else if (roundedMap >= 90 && roundedMap < 105) {
-        interpretation = "Elevated MAP — Discuss with your care provider, especially if in early/mid pregnancy.";
-        colorStyle = "#8A6D3B";
-        bgStyle = "#FCF8E3";
-      } else {
-        interpretation = "High MAP (≥ 105 mmHg) — Prompt clinical evaluation recommended.";
-        colorStyle = "#A84C32";
-        bgStyle = "#FDF3F0";
-      }
+      const classification = getBPClassification(sys, dia, roundedMap);
 
       mapValueEl.textContent = `${roundedMap} mmHg`;
-      mapInterpEl.textContent = interpretation;
-      mapInterpEl.style.color = colorStyle;
-      mapResultBox.style.background = bgStyle;
+      bpStatusBadge.textContent = classification.badge;
+      bpStatusBadge.className = `bp-badge ${classification.badgeClass}`;
+      mapInterpEl.textContent = classification.text;
+      mapInterpEl.style.color = classification.color;
+      mapResultBox.style.background = "var(--card-bg)";
       mapResultBox.hidden = false;
     }
 
-    // Keep care-contact progress private and available on this device.
+    saveBpBtn.addEventListener('click', () => {
+      const sys = parseFloat(sysInput.value);
+      const dia = parseFloat(diaInput.value);
+      if (!isValidBP(sys, dia)) {
+        alert('Please enter valid systolic and diastolic blood pressure values.');
+        return;
+      }
+
+      const map = Math.round(((sys + (2 * dia)) / 3) * 10) / 10;
+      const pulse = pulseInput.value.trim();
+      const notes = bpNotesInput.value.trim();
+      const classification = getBPClassification(sys, dia, map);
+
+      const newEntry = {
+        id: Date.now(),
+        date: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        sys,
+        dia,
+        map,
+        pulse: pulse ? `${pulse} bpm` : '—',
+        badge: classification.badge,
+        badgeClass: classification.badgeClass,
+        notes
+      };
+
+      bpHistory.unshift(newEntry);
+      if (bpHistory.length > 20) bpHistory.pop();
+      localStorage.setItem('bloom_bp_history', JSON.stringify(bpHistory));
+      renderBPHistory();
+      pulseInput.value = '';
+      bpNotesInput.value = '';
+    });
+
+    function renderBPHistory() {
+      if (!bpHistory.length) {
+        bpHistoryWrap.style.display = 'none';
+        bpTbody.innerHTML = '';
+        return;
+      }
+
+      bpHistoryWrap.style.display = 'block';
+      bpTbody.innerHTML = '';
+      bpHistory.forEach(entry => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><b>${entry.date}</b>${entry.notes ? `<div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(entry.notes)}</div>` : ''}</td>
+          <td>${entry.sys}/${entry.dia}</td>
+          <td>${entry.map}</td>
+          <td>${entry.pulse}</td>
+          <td><span class="bp-badge ${entry.badgeClass}">${entry.badge}</span></td>
+          <td style="text-align:right;"><button type="button" class="del-btn" data-bp-id="${entry.id}" title="Delete entry">✕</button></td>
+        `;
+        bpTbody.appendChild(tr);
+      });
+
+      bpTbody.querySelectorAll('.del-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.bpId);
+          bpHistory = bpHistory.filter(e => e.id !== id);
+          localStorage.setItem('bloom_bp_history', JSON.stringify(bpHistory));
+          renderBPHistory();
+        });
+      });
+    }
+
+    // -------------------------------------------------------------
+    // 6. Contraction Timer & 5-1-1 Rule Analyzer
+    // -------------------------------------------------------------
+    let contractionActive = false;
+    let contractionStartTime = null;
+    let contractionTimerInterval = null;
+    let currentDurationSecs = 0;
+    let selectedIntensity = 'Moderate';
+    let contractionsList = [];
+
+    try {
+      contractionsList = JSON.parse(localStorage.getItem('bloom_contractions') || '[]');
+    } catch (e) {
+      contractionsList = [];
+    }
+
+    const contractionTimerEl = document.getElementById('contraction-timer');
+    const contractionIntervalEl = document.getElementById('contraction-interval');
+    const toggleContractionBtn = document.getElementById('toggle-contraction-btn');
+    const clearContractionsBtn = document.getElementById('clear-contractions-btn');
+    const rule511Box = document.getElementById('rule-511-box');
+    const contractionsTableWrap = document.getElementById('contractions-table-wrap');
+    const contractionsTbody = document.getElementById('contractions-tbody');
+    const intensityBtns = document.querySelectorAll('.intensity-btn');
+
+    intensityBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        intensityBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedIntensity = btn.dataset.intensity;
+      });
+    });
+
+    renderContractions();
+
+    toggleContractionBtn.addEventListener('click', () => {
+      if (!contractionActive) {
+        // Start contraction
+        contractionActive = true;
+        contractionStartTime = Date.now();
+        currentDurationSecs = 0;
+        contractionTimerEl.textContent = '00:00';
+        contractionTimerEl.classList.add('active-contraction');
+        toggleContractionBtn.innerHTML = '🛑 Stop Contraction';
+        toggleContractionBtn.style.background = '#aa5a40';
+
+        if (contractionsList.length > 0) {
+          const prevStart = contractionsList[0].startEpoch;
+          const diffMs = contractionStartTime - prevStart;
+          const diffMins = Math.floor(diffMs / 60000);
+          const diffSecs = Math.floor((diffMs % 60000) / 1000);
+          contractionIntervalEl.textContent = `Interval since last: ${diffMins}m ${diffSecs}s`;
+        } else {
+          contractionIntervalEl.textContent = `Tracking first contraction`;
+        }
+
+        contractionTimerInterval = setInterval(() => {
+          currentDurationSecs = Math.floor((Date.now() - contractionStartTime) / 1000);
+          const mins = String(Math.floor(currentDurationSecs / 60)).padStart(2, '0');
+          const secs = String(currentDurationSecs % 60).padStart(2, '0');
+          contractionTimerEl.textContent = `${mins}:${secs}`;
+        }, 1000);
+
+      } else {
+        // Stop contraction
+        contractionActive = false;
+        clearInterval(contractionTimerInterval);
+        contractionTimerEl.classList.remove('active-contraction');
+        toggleContractionBtn.innerHTML = '⏱️ Start Contraction';
+        toggleContractionBtn.style.background = 'var(--accent)';
+
+        const duration = Math.max(1, Math.floor((Date.now() - contractionStartTime) / 1000));
+
+        const newContraction = {
+          id: Date.now(),
+          startEpoch: contractionStartTime,
+          time: new Date(contractionStartTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          durationSecs: duration,
+          durationDisplay: `${duration}s`,
+          intensity: selectedIntensity
+        };
+
+        contractionsList.unshift(newContraction);
+        if (contractionsList.length > 25) contractionsList.pop();
+        localStorage.setItem('bloom_contractions', JSON.stringify(contractionsList));
+        renderContractions();
+      }
+    });
+
+    clearContractionsBtn.addEventListener('click', () => {
+      if (contractionActive) {
+        contractionActive = false;
+        clearInterval(contractionTimerInterval);
+        contractionTimerEl.classList.remove('active-contraction');
+        toggleContractionBtn.innerHTML = '⏱️ Start Contraction';
+        toggleContractionBtn.style.background = 'var(--accent)';
+      }
+      contractionsList = [];
+      localStorage.removeItem('bloom_contractions');
+      contractionTimerEl.textContent = '00:00';
+      contractionIntervalEl.textContent = 'Interval since last: —';
+      renderContractions();
+    });
+
+    function renderContractions() {
+      if (!contractionsList.length) {
+        contractionsTableWrap.style.display = 'none';
+        contractionsTbody.innerHTML = '';
+        rule511Box.className = 'rule-511-alert';
+        rule511Box.innerHTML = `💡 <b>The 5-1-1 Rule:</b> When contractions occur <b>5 minutes apart</b>, lasting <b>1 minute</b>, for at least <b>1 hour</b>, contact your hospital delivery triage or midwife to prepare for admission.`;
+        return;
+      }
+
+      contractionsTableWrap.style.display = 'block';
+      contractionsTbody.innerHTML = '';
+
+      contractionsList.forEach((c, i) => {
+        // Derived here so deleting an entry corrects its neighbour's interval.
+        const prev = contractionsList[i + 1];
+        c.intervalSecs = prev ? Math.floor((c.startEpoch - prev.startEpoch) / 1000) : 0;
+        c.intervalDisplay = prev ? `${Math.floor(c.intervalSecs / 60)}m ${c.intervalSecs % 60}s` : '—';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><b>${c.time}</b></td>
+          <td>${c.durationDisplay}</td>
+          <td>${c.intervalDisplay}</td>
+          <td><span style="font-size:0.76rem; font-weight:600; color:${c.intensity === 'Strong' ? 'var(--accent)' : 'var(--text)'};">${c.intensity}</span></td>
+          <td style="text-align:right;"><button type="button" class="del-btn" data-contraction-id="${c.id}" title="Remove entry">✕</button></td>
+        `;
+        contractionsTbody.appendChild(tr);
+      });
+
+      contractionsTbody.querySelectorAll('.del-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.contractionId);
+          contractionsList = contractionsList.filter(c => c.id !== id);
+          localStorage.setItem('bloom_contractions', JSON.stringify(contractionsList));
+          renderContractions();
+        });
+      });
+
+      // 5-1-1 Rule Analysis
+      const now = Date.now();
+      const recent = contractionsList.filter(c => now - c.startEpoch <= 90 * 60 * 1000);
+
+      if (recent.length >= 3) {
+        const intervals = recent.slice(0, -1).map(c => c.intervalSecs) /* the oldest one's interval predates the window */;
+        const durations = recent.map(c => c.durationSecs);
+
+        const avgIntervalSecs = intervals.length ? Math.round(intervals.reduce((a,b) => a+b, 0) / intervals.length) : 0;
+        const avgDurationSecs = Math.round(durations.reduce((a,b) => a+b, 0) / durations.length);
+        const avgIntervalMins = Math.round(avgIntervalSecs / 60);
+
+        const is511 = avgIntervalSecs <= 360 && avgDurationSecs >= 45;
+
+        if (is511) {
+          rule511Box.className = 'rule-511-alert urgent';
+          rule511Box.innerHTML = `🚨 <b>5-1-1 Labor Threshold Reached!</b> Contractions are averaging <b>${avgIntervalMins} minutes apart</b> and <b>${avgDurationSecs} seconds long</b> over ${recent.length} logged events. Contact your hospital triage or midwife line immediately to prepare for admission.`;
+        } else {
+          rule511Box.className = 'rule-511-alert';
+          rule511Box.innerHTML = `📊 <b>Current Pattern:</b> Averaging <b>${avgIntervalMins ? avgIntervalMins + ' min' : '—'}</b> apart, lasting <b>${avgDurationSecs}s</b> across ${recent.length} recent contractions. (5-1-1 alert triggers at ~5m intervals, 60s duration).`;
+        }
+      } else {
+        rule511Box.className = 'rule-511-alert';
+        rule511Box.innerHTML = `💡 Log 3 or more contractions to calculate your active labor frequency and 5-1-1 pattern.`;
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 7. Care Contacts Checklist Persistence
+    // -------------------------------------------------------------
     const checklistItems = [...document.querySelectorAll('#checklist-container input')];
     const savedChecklist = JSON.parse(localStorage.getItem('bloom_checklist') || '[]');
     checklistItems.forEach((item, index) => {
@@ -662,10 +2233,266 @@
         localStorage.setItem('bloom_checklist', JSON.stringify(checklistItems.map(input => input.checked)));
       });
     });
+
+    // -------------------------------------------------------------
+    // 8. My Care Circle (Emergency & Provider Contacts)
+    // -------------------------------------------------------------
+    const contacts = [
+      { id: 'doc', nameEl: 'contact-doc-name', telEl: 'contact-doc-tel', btnEl: 'call-doc-btn' },
+      { id: 'hosp', nameEl: 'contact-hosp-name', telEl: 'contact-hosp-tel', btnEl: 'call-hosp-btn' },
+      { id: 'partner', nameEl: 'contact-partner-name', telEl: 'contact-partner-tel', btnEl: 'call-partner-btn' }
+    ];
+
+    contacts.forEach(c => {
+      const nameInput = document.getElementById(c.nameEl);
+      const telInput = document.getElementById(c.telEl);
+      const btn = document.getElementById(c.btnEl);
+
+      const savedData = JSON.parse(localStorage.getItem(`bloom_contact_${c.id}`) || '{}');
+      if (savedData.name) nameInput.value = savedData.name;
+      if (savedData.tel) {
+        telInput.value = savedData.tel;
+        btn.href = `tel:${savedData.tel}`;
+        btn.style.display = 'inline-flex';
+      }
+
+      function updateContact() {
+        const val = telInput.value.trim();
+        const nameVal = nameInput.value.trim();
+        localStorage.setItem(`bloom_contact_${c.id}`, JSON.stringify({ name: nameVal, tel: val }));
+        if (val) {
+          btn.href = `tel:${val}`;
+          btn.style.display = 'inline-flex';
+        } else {
+          btn.style.display = 'none';
+        }
+      }
+
+      nameInput.addEventListener('input', updateContact);
+      telInput.addEventListener('input', updateContact);
+    });
+
+    // -------------------------------------------------------------
+    // 9. Hospital Bag Packing Checklist
+    // -------------------------------------------------------------
+    const defaultBagItems = {
+      labor: [
+        'Photo ID, insurance card & maternity notes',
+        'Printed birth preferences / birth plan',
+        'Comfortable loose labor gown or oversized t-shirt',
+        'Warm non-slip socks & supportive slippers',
+        'Lip balm & hair ties / headband',
+        'Phone charger with extra-long cable',
+        'Labor snacks, electrolyte packets & reusable water bottle'
+      ],
+      postpartum: [
+        '2–3 supportive nursing bras or camisoles',
+        'Pack of high-absorbency postpartum maternity pads',
+        'Comfortable high-waisted cotton underwear',
+        'Loose going-home outfit (drawstring or maternity fit)',
+        'Personal toiletries, toothbrush & gentle skin lotion',
+        'Perineal soothing spray or witch hazel pads'
+      ],
+      baby: [
+        '2–3 newborn sleepsuits / onesies with fold-over mittens',
+        'Soft newborn baby hat & warm swaddle blanket',
+        'Pack of newborn diapers & hypoallergenic baby wipes',
+        'Newborn going-home outfit',
+        'Infant car seat (inspected and safely installed)'
+      ]
+    };
+
+    let activeCategory = 'labor';
+    const bagTabs = document.querySelectorAll('.bag-tab');
+    const bagChecklistContainer = document.getElementById('bag-checklist-container');
+    const customBagInput = document.getElementById('custom-bag-input');
+    const addBagItemBtn = document.getElementById('add-bag-item-btn');
+
+    function getBagItems(category) {
+      const stored = localStorage.getItem(`bloom_bag_${category}`);
+      if (stored) {
+        try { return JSON.parse(stored); } catch (e) {}
+      }
+      return defaultBagItems[category].map(text => ({ text, checked: false }));
+    }
+
+    function saveBagItems(category, items) {
+      localStorage.setItem(`bloom_bag_${category}`, JSON.stringify(items));
+    }
+
+    function renderBagChecklist() {
+      bagChecklistContainer.innerHTML = '';
+      const items = getBagItems(activeCategory);
+
+      items.forEach((item, index) => {
+        const label = document.createElement('label');
+        label.className = 'check-item';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = item.checked;
+
+        checkbox.addEventListener('change', () => {
+          items[index].checked = checkbox.checked;
+          saveBagItems(activeCategory, items);
+        });
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(' ' + item.text));
+        bagChecklistContainer.appendChild(label);
+      });
+    }
+
+    bagTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        bagTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeCategory = tab.dataset.category;
+        renderBagChecklist();
+      });
+    });
+
+    function addCustomBagItem() {
+      const text = customBagInput.value.trim();
+      if (!text) return;
+      const items = getBagItems(activeCategory);
+      items.push({ text, checked: false });
+      saveBagItems(activeCategory, items);
+      customBagInput.value = '';
+      renderBagChecklist();
+    }
+
+    addBagItemBtn.addEventListener('click', addCustomBagItem);
+    customBagInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addCustomBagItem();
+    });
+
+    renderBagChecklist();
+
+    // -------------------------------------------------------------
+    // 10. Birth Preferences & Plan Builder
+    // -------------------------------------------------------------
+    const planInputs = document.querySelectorAll('#birth-plan-card input[type="checkbox"]');
+    const planNotes = document.getElementById('birth-plan-notes');
+
+    const savedPlan = JSON.parse(localStorage.getItem('bloom_birth_plan') || '{}');
+    planInputs.forEach(input => {
+      const key = input.dataset.plan;
+      if (savedPlan[key]) input.checked = true;
+
+      input.addEventListener('change', () => {
+        savedPlan[key] = input.checked;
+        localStorage.setItem('bloom_birth_plan', JSON.stringify(savedPlan));
+      });
+    });
+
+    if (savedPlan._notes) {
+      planNotes.value = savedPlan._notes;
+    }
+
+    planNotes.addEventListener('input', () => {
+      savedPlan._notes = planNotes.value;
+      localStorage.setItem('bloom_birth_plan', JSON.stringify(savedPlan));
+    });
+
+    // -------------------------------------------------------------
+    // 11. Food & Medication Safety Quick-Search
+    // -------------------------------------------------------------
+    const safetyItems = [
+      { name: 'Paracetamol / Acetaminophen', cat: 'med', status: 'safe', badge: 'Safe / First-Line', detail: 'First-line pain and fever reliever throughout all trimesters when taken at standard recommended dosages.' },
+      { name: 'Ibuprofen / Advil / NSAIDs', cat: 'med', status: 'avoid', badge: 'Avoid in Pregnancy', detail: 'NSAIDs can cause premature closure of the fetal ductus arteriosus and reduce amniotic fluid, especially in the 3rd trimester.' },
+      { name: 'Aspirin (Full Dose)', cat: 'med', status: 'avoid', badge: 'Avoid Unless Prescribed', detail: 'Avoid high doses. (Note: Low-dose 81–150mg may be specifically prescribed by your doctor to prevent preeclampsia).' },
+      { name: 'Antacids (Tums / Calcium Carbonate)', cat: 'med', status: 'safe', badge: 'Safe', detail: 'Safe for relieving pregnancy heartburn and acid reflux; also provides dietary calcium.' },
+      { name: 'Antihistamines (Loratadine / Cetirizine)', cat: 'med', status: 'safe', badge: 'Safe', detail: 'Generally considered safe for seasonal allergy relief. Check with your doctor if taking multi-symptom cold products.' },
+      { name: 'Decongestants (Pseudoephedrine)', cat: 'med', status: 'caution', badge: 'Caution / Avoid 1st Tri', detail: 'Can constrict blood vessels and elevate blood pressure. Avoid during the first trimester.' },
+      { name: 'Retinoids (Vitamin A / Accutane / Retinol)', cat: 'med', status: 'avoid', badge: 'Avoid Completely', detail: 'High doses of oral and topical retinoids are teratogenic and can cause severe fetal malformations.' },
+      { name: 'Dextromethorphan (Cough syrup)', cat: 'med', status: 'safe', badge: 'Safe at Standard Dose', detail: 'Considered safe for short-term suppression of dry cough when taken as directed.' },
+      { name: 'Prenatal Vitamins with Folic Acid', cat: 'med', status: 'safe', badge: 'Recommended', detail: 'Essential daily supplement (400–800 mcg folic acid + iron) to prevent neural tube defects and maternal anemia.' },
+      { name: 'Cooked Salmon & Low-Mercury Fish', cat: 'food', status: 'safe', badge: 'Safe & Recommended', detail: 'Packed with brain-building DHA omega-3 fatty acids and lean protein. Enjoy 2–3 cooked servings per week.' },
+      { name: 'High-Mercury Fish (Swordfish, Shark, King Mackerel)', cat: 'food', status: 'avoid', badge: 'Avoid', detail: 'Mercury accumulates in maternal tissue and crosses the placenta, causing developmental neurotoxicity.' },
+      { name: 'Raw Sushi & Sashimi', cat: 'food', status: 'caution', badge: 'Caution / Cooked Preferred', detail: 'Carries risks of Salmonella and parasites. Cooked rolls (avocado, california roll) and deep-frozen sushi are safer alternatives.' },
+      { name: 'Unpasteurized Soft Cheeses (Brie, Camembert, Feta)', cat: 'food', status: 'avoid', badge: 'Avoid Unpasteurized', detail: 'High risk of Listeria monocytogenes bacteria, which can cause miscarriage or preterm birth. Safe if label says "Made with Pasteurized Milk".' },
+      { name: 'Deli Meats & Cold Cuts', cat: 'food', status: 'caution', badge: 'Heat Until Steaming', detail: 'Prone to Listeria contamination during slicing and packaging. Safe only if reheated until steaming hot (74°C / 165°F).' },
+      { name: 'Coffee & Caffeine', cat: 'food', status: 'caution', badge: 'Limit to <200mg/day', detail: 'Limit to under 200 mg per day (~1–2 small cups of brewed coffee) to minimize risk of fetal growth restriction.' },
+      { name: 'Raw or Undercooked Eggs', cat: 'food', status: 'caution', badge: 'Avoid Raw / Cook Firm', detail: 'Salmonella risk. Cook eggs until yolks and whites are firm unless certified Salmonella-free (e.g. UK Lion mark).' },
+      { name: 'Raw Sprouts (Alfalfa, Clover, Radish)', cat: 'food', status: 'avoid', badge: 'Avoid Raw', detail: 'Bacteria like Salmonella and E. coli easily thrive inside seeds during sprouting; difficult to wash clean.' },
+      { name: 'Alcohol & Wine', cat: 'food', status: 'avoid', badge: 'Avoid Completely', detail: 'No known safe amount or timing in pregnancy. Associated with Fetal Alcohol Spectrum Disorders (FASD).' },
+      { name: 'Ginger & Peppermint Herbal Teas', cat: 'food', status: 'safe', badge: 'Safe & Soothing', detail: 'Ginger tea naturally relieves pregnancy nausea and morning sickness; peppermint eases bloating and digestion.' },
+      { name: 'Pasteurized Dairy & Yogurt', cat: 'food', status: 'safe', badge: 'Safe & Recommended', detail: 'Provides crucial calcium, protein, and probiotics for fetal skeletal and maternal gut health.' },
+      { name: 'Liver & Liver Pâté', cat: 'food', status: 'avoid', badge: 'Avoid', detail: 'Contains excessively high levels of preformed vitamin A (retinol), which can harm fetal development.' },
+      { name: 'Unpasteurized Fresh Juice & Cider', cat: 'food', status: 'avoid', badge: 'Avoid Unpasteurized', detail: 'Unpasteurized raw juices may contain harmful bacteria like E. coli and cryptosporidium.' }
+    ];
+
+    const safetySearchInput = document.getElementById('safety-search-input');
+    const safetyFilterBtns = document.querySelectorAll('.safety-filter-btn');
+    const safetyResultsList = document.getElementById('safety-results-list');
+    const safetyCountAll = document.getElementById('safety-count-all');
+
+    let activeSafetyFilter = 'all';
+    if (safetyCountAll) safetyCountAll.textContent = safetyItems.length;
+
+    function renderSafetyItems() {
+      if (!safetyResultsList) return;
+      const query = safetySearchInput ? safetySearchInput.value.toLowerCase().trim() : '';
+      safetyResultsList.innerHTML = '';
+
+      const filtered = safetyItems.filter(item => {
+        if (activeSafetyFilter === 'food' && item.cat !== 'food') return false;
+        if (activeSafetyFilter === 'med' && item.cat !== 'med') return false;
+        if (activeSafetyFilter === 'safe' && item.status !== 'safe') return false;
+        if (activeSafetyFilter === 'avoid' && item.status !== 'avoid') return false;
+
+        if (query) {
+          const matchName = item.name.toLowerCase().includes(query);
+          const matchDetail = item.detail.toLowerCase().includes(query);
+          return matchName || matchDetail;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        safetyResultsList.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:0.88rem;">No items matching "${escapeHtml(query)}". Always consult your OB-GYN or midwife for unlisted foods or medications.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'safety-card-item';
+        div.setAttribute('role', 'listitem');
+        div.innerHTML = `
+          <div class="safety-item-header">
+            <span class="safety-item-title">${escapeHtml(item.name)}</span>
+            <span class="safety-badge ${item.status}">${item.badge}</span>
+          </div>
+          <div class="safety-item-body">${escapeHtml(item.detail)}</div>
+        `;
+        safetyResultsList.appendChild(div);
+      });
+    }
+
+    if (safetySearchInput) {
+      safetySearchInput.addEventListener('input', renderSafetyItems);
+    }
+
+    safetyFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        safetyFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSafetyFilter = btn.dataset.filter;
+        renderSafetyItems();
+      });
+    });
+
+    renderSafetyItems();
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
   });
 </script>
+
 </body>
 </html>
-
-
-
